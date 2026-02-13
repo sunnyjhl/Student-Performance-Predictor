@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="spp.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Student Performance Predictor</h1>
+            <p>Predict student academic performance based on various factors</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <h2>Enter Student Details</h2>
+                <form id="predictionForm">
+                    <div class="form-group">
+                        <label for="studyHours">Study Hours per Day</label>
+                        <input type="number" id="studyHours" name="studyHours" min="0" max="24" step="0.5" placeholder="e.g., 4" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previousScore">Previous Score (%)</label>
+                        <input type="number" id="previousScore" name="previousScore" min="0" max="100" step="0.1" placeholder="e.g., 75" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attendance">Attendance Rate (%)</label>
+                        <input type="number" id="attendance" name="attendance" min="0" max="100" step="0.1" placeholder="e.g., 85" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sleepHours">Sleep Hours per Day</label>
+                        <input type="number" id="sleepHours" name="sleepHours" min="0" max="24" step="0.5" placeholder="e.g., 7" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extracurricular">Extracurricular Activities (Hours/Week)</label>
+                        <input type="number" id="extracurricular" name="extracurricular" min="0" max="40" step="0.5" placeholder="e.g., 3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="homeworkHours">Homework Hours per Week</label>
+                        <input type="number" id="homeworkHours" name="homeworkHours" min="0" max="50" step="0.5" placeholder="e.g., 10" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Predict Performance</button>
+                </form>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <h2>Prediction Result</h2>
+                <div class="result-box">
+                    <p class="result-label">Predicted Score:</p>
+                    <p class="result-value" id="predictedScore">--</p>
+                </div>
+                <div class="result-details" id="resultDetails"></div>
+            </div>
+
+            <div class="error-container" id="errorContainer" style="display: none;">
+                <p class="error-message" id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Machine Learning (scikit-learn)</p>
+        </footer>
+    </div>
+
+    <script src="spp.js"></script>
+</body>
+</html>
